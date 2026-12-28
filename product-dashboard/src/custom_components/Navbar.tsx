@@ -1,5 +1,4 @@
 import Link from "next/link";
-
 export default function Navbar() {
 
     const links = [
@@ -12,7 +11,7 @@ export default function Navbar() {
     return (
         <nav className="navbar">
 
-            <h2>Product Dashboard</h2>
+            <h2 className="productNav">Product Dashboard</h2>
 
             <div className="nav-links">
 
