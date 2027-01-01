@@ -16,7 +16,9 @@ export default function ProductCard({
 }: ProductCardProps) {
 
     return (
-        <div className="product-card">
+        <div className={`rounded-xl border p-5 shadow-sm ${
+  product.isActive ? "opacity-100" : "opacity-60"
+}`}>
 
       <h2>{product.name}</h2>
 
@@ -37,11 +39,27 @@ export default function ProductCard({
         {product.description || "No description"}
       </p>
 
-      <p>
-        <strong>Status:</strong>{" "}
-        {product.isActive ? "Active" : "Inactive"}
-      </p>
+<div className="flex items-center gap-2 flex-wrap">
 
+
+  <span
+    className={`px-2 py-1 rounded-full text-xs font-semibold ${
+      product.isActive
+        ? "bg-green-100 text-green-700"
+        : "bg-gray-200 text-gray-600"
+    }`}
+  >
+    {product.isActive ? "Active" : "Inactive"}
+  </span>
+
+
+  {product.stock < 10 && (
+    <span className="bg-red-100 text-red-700 px-2 py-1 rounded-full text-xs font-semibold">
+      Low stock
+    </span>
+  )}
+
+</div>
       <div className="card-actions">
 
         <Link href={`/products/${product.id}`}>
