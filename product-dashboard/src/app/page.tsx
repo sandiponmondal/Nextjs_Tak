@@ -18,7 +18,6 @@ export default function HomePage() {
         async function loadProducts() {
             try {
                 const response = await axios.get(`${API}/products`);
-
                 setProducts(response.data.data);
             } catch (err: any) {
                 setError(
@@ -45,8 +44,6 @@ export default function HomePage() {
 
     return (
         <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-
-      
             <section className="mb-10 rounded-2xl bg-blue-50 px-5 py-10 text-center sm:px-10 sm:py-14">
                 <h1 className="text-3xl font-bold leading-tight text-brand sm:text-4xl lg:text-5xl">
                     Product Inventory Dashboard
@@ -65,20 +62,25 @@ export default function HomePage() {
                 </Link>
             </section>
 
-         
             {loading && (
-                <p className="py-8 text-center text-gray-500">
-                    Loading dashboard...
-                </p>
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({ length: 6 }).map((_, index) => (
+                        <div
+                            key={index}
+                            className="animate-pulse rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+                        >
+                            <div className="mx-auto mb-4 h-10 w-20 rounded bg-gray-300" />
+                            <div className="mx-auto h-4 w-32 rounded bg-gray-200" />
+                        </div>
+                    ))}
+                </div>
             )}
 
-     
             {error && (
                 <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-center text-red-700">
                     {error}
                 </div>
             )}
-
 
             {!loading && !error && (
                 <section>
@@ -87,44 +89,35 @@ export default function HomePage() {
                     </h2>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-
-                   
                         <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                             <h3 className="text-4xl font-bold text-brand">
                                 {totalProducts}
                             </h3>
-
                             <p className="mt-2 text-base font-medium text-gray-600">
                                 Total Products
                             </p>
                         </div>
 
-                     
                         <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
                             <h3 className="text-4xl font-bold text-green-600">
                                 {activeProducts}
                             </h3>
-
                             <p className="mt-2 text-base font-medium text-gray-600">
                                 Active Products
                             </p>
                         </div>
 
-                 
                         <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:col-span-2 lg:col-span-1">
                             <h3 className="text-4xl font-bold text-purple-600">
                                 {totalStock}
                             </h3>
-
                             <p className="mt-2 text-base font-medium text-gray-600">
                                 Total Stock
                             </p>
                         </div>
-
                     </div>
                 </section>
             )}
-
         </main>
     );
 }

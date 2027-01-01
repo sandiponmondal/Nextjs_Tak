@@ -22,12 +22,9 @@ export default function ProductsPage() {
             setError("");
 
             const response = await axios.get(`${API}/products`);
-
             setProducts(response.data.data);
         } catch (err: any) {
-            setError(
-                err.response?.data?.message || "Failed to load products"
-            );
+            setError(err.response?.data?.message || "Failed to load products");
         } finally {
             setLoading(false);
         }
@@ -43,18 +40,13 @@ export default function ProductsPage() {
                 return;
             }
 
-            const response = await axios.get(
-                `${API}/products/search`,
-                {
-                    params: { keyword },
-                }
-            );
+            const response = await axios.get(`${API}/products/search`, {
+                params: { keyword },
+            });
 
             setProducts(response.data.data);
         } catch (err: any) {
-            setError(
-                err.response?.data?.message || "Search failed"
-            );
+            setError(err.response?.data?.message || "Search failed");
         } finally {
             setLoading(false);
         }
@@ -76,9 +68,7 @@ export default function ProductsPage() {
                 )
             );
         } catch (err: any) {
-            setError(
-                err.response?.data?.message || "Toggle failed"
-            );
+            setError(err.response?.data?.message || "Toggle failed");
         }
     }
 
@@ -98,9 +88,7 @@ export default function ProductsPage() {
                 previous.filter((product) => product.id !== id)
             );
         } catch (err: any) {
-            setError(
-                err.response?.data?.message || "Delete failed"
-            );
+            setError(err.response?.data?.message || "Delete failed");
         }
     }
 
@@ -109,20 +97,16 @@ export default function ProductsPage() {
     }, []);
 
     const categories = [
-        ...new Set(products.map((product) => product.category))
+        ...new Set(products.map((product) => product.category)),
     ];
 
     return (
         <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
-
-
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-
                 <div>
                     <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
                         All Products
                     </h1>
-
                     <p className="mt-2 text-sm text-gray-600 sm:text-base">
                         Manage and search your product inventory.
                     </p>
@@ -136,15 +120,12 @@ export default function ProductsPage() {
                 </Link>
             </div>
 
-
             <div className="mb-8 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
-
                 <h2 className="mb-3 text-lg font-semibold text-gray-800">
                     Search Products
                 </h2>
 
                 <div className="flex flex-col gap-3 sm:flex-row">
-
                     <input
                         type="text"
                         placeholder="Search product by name"
@@ -157,6 +138,7 @@ export default function ProductsPage() {
                     />
 
                     <button
+                        type="button"
                         onClick={searchProducts}
                         disabled={loading}
                         className="w-full rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
@@ -167,13 +149,11 @@ export default function ProductsPage() {
             </div>
 
             <section className="mb-8">
-
                 <h2 className="mb-3 text-lg font-semibold text-gray-800">
                     Categories
                 </h2>
 
                 <div className="flex flex-wrap gap-2">
-
                     {categories.map((category) => (
                         <Link
                             key={category}
@@ -192,32 +172,39 @@ export default function ProductsPage() {
                 </div>
             </section>
 
-                        {error && (
+            {error && (
                 <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
                     {error}
                 </div>
             )}
 
-
             {loading && (
-                <div className="py-8 text-center text-gray-500">
-                    Loading products...
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                    {Array.from({ length: 6 }).map((_, index) => (
+                        <div
+                            key={index}
+                            className="animate-pulse rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+                        >
+                            <div className="mb-4 h-6 w-3/4 rounded bg-gray-300" />
+                            <div className="mb-3 h-4 w-1/2 rounded bg-gray-200" />
+                            <div className="mb-3 h-4 w-2/3 rounded bg-gray-200" />
+                            <div className="mb-5 h-4 w-1/3 rounded bg-gray-200" />
+                            <div className="h-9 w-full rounded-lg bg-gray-300" />
+                        </div>
+                    ))}
                 </div>
             )}
-
 
             {!loading && !error && products.length === 0 && (
                 <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-12 text-center">
                     <h3 className="text-lg font-semibold text-gray-700">
                         No products yet
                     </h3>
-
                     <p className="mt-2 text-sm text-gray-500">
                         Add a new product to get started.
                     </p>
                 </div>
             )}
-
 
             {!loading && (
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -231,7 +218,6 @@ export default function ProductsPage() {
                     ))}
                 </div>
             )}
-
         </main>
     );
 }
