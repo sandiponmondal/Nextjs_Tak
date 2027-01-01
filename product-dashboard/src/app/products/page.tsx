@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -101,13 +100,13 @@ export default function ProductsPage() {
     ];
 
     return (
-        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8">
+        <main className="mx-auto min-h-screen w-full max-w-7xl bg-white px-4 py-8 text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100 sm:px-6 sm:py-10 lg:px-8">
             <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <h1 className="text-3xl font-bold text-gray-900 sm:text-4xl">
+                    <h1 className="text-3xl font-bold text-gray-900 dark:text-gray-100 sm:text-4xl">
                         All Products
                     </h1>
-                    <p className="mt-2 text-sm text-gray-600 sm:text-base">
+                    <p className="mt-2 text-sm text-gray-600 dark:text-gray-400 sm:text-base">
                         Manage and search your product inventory.
                     </p>
                 </div>
@@ -120,8 +119,8 @@ export default function ProductsPage() {
                 </Link>
             </div>
 
-            <div className="mb-8 rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-6">
-                <h2 className="mb-3 text-lg font-semibold text-gray-800">
+            <div className="mb-8 rounded-xl border border-gray-200 bg-white p-4 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-6">
+                <h2 className="mb-3 text-lg font-semibold text-gray-800 dark:text-gray-100">
                     Search Products
                 </h2>
 
@@ -134,7 +133,7 @@ export default function ProductsPage() {
                         onKeyDown={(e) => {
                             if (e.key === "Enter") searchProducts();
                         }}
-                        className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20"
+                        className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500"
                     />
 
                     <button
@@ -149,7 +148,7 @@ export default function ProductsPage() {
             </div>
 
             <section className="mb-8">
-                <h2 className="mb-3 text-lg font-semibold text-gray-800">
+                <h2 className="mb-3 text-lg font-semibold text-gray-800 dark:text-gray-100">
                     Categories
                 </h2>
 
@@ -158,14 +157,14 @@ export default function ProductsPage() {
                         <Link
                             key={category}
                             href={`/products/category/${encodeURIComponent(category)}`}
-                            className="rounded-full border border-brand/30 bg-blue-50 px-4 py-2 text-sm font-medium text-brand transition hover:bg-brand hover:text-white"
+                            className="rounded-full border border-brand/30 bg-blue-50 px-4 py-2 text-sm font-medium text-brand transition hover:bg-brand hover:text-white dark:border-blue-400/30 dark:bg-blue-950 dark:text-blue-300 dark:hover:bg-brand"
                         >
                             {category}
                         </Link>
                     ))}
 
                     {categories.length === 0 && (
-                        <p className="text-sm text-gray-500">
+                        <p className="text-sm text-gray-500 dark:text-gray-400">
                             No categories available.
                         </p>
                     )}
@@ -173,7 +172,7 @@ export default function ProductsPage() {
             </section>
 
             {error && (
-                <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
                     {error}
                 </div>
             )}
@@ -183,24 +182,24 @@ export default function ProductsPage() {
                     {Array.from({ length: 6 }).map((_, index) => (
                         <div
                             key={index}
-                            className="animate-pulse rounded-xl border border-gray-200 bg-white p-5 shadow-sm"
+                            className="animate-pulse rounded-xl border border-gray-200 bg-gray-100 p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900"
                         >
-                            <div className="mb-4 h-6 w-3/4 rounded bg-gray-300" />
-                            <div className="mb-3 h-4 w-1/2 rounded bg-gray-200" />
-                            <div className="mb-3 h-4 w-2/3 rounded bg-gray-200" />
-                            <div className="mb-5 h-4 w-1/3 rounded bg-gray-200" />
-                            <div className="h-9 w-full rounded-lg bg-gray-300" />
+                            <div className="mb-4 h-6 w-3/4 rounded bg-gray-300 dark:bg-gray-700" />
+                            <div className="mb-3 h-4 w-1/2 rounded bg-gray-200 dark:bg-gray-700" />
+                            <div className="mb-3 h-4 w-2/3 rounded bg-gray-200 dark:bg-gray-700" />
+                            <div className="mb-5 h-4 w-1/3 rounded bg-gray-200 dark:bg-gray-700" />
+                            <div className="h-9 w-full rounded-lg bg-gray-300 dark:bg-gray-700" />
                         </div>
                     ))}
                 </div>
             )}
 
             {!loading && !error && products.length === 0 && (
-                <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-12 text-center">
-                    <h3 className="text-lg font-semibold text-gray-700">
+                <div className="rounded-xl border border-dashed border-gray-300 bg-gray-50 px-4 py-12 text-center dark:border-gray-700 dark:bg-gray-900">
+                    <h3 className="text-lg font-semibold text-gray-700 dark:text-gray-200">
                         No products yet
                     </h3>
-                    <p className="mt-2 text-sm text-gray-500">
+                    <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                         Add a new product to get started.
                     </p>
                 </div>

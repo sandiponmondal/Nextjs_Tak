@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -43,13 +42,13 @@ export default function HomePage() {
     );
 
     return (
-        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-            <section className="mb-10 rounded-2xl bg-blue-50 px-5 py-10 text-center sm:px-10 sm:py-14">
+        <main className="mx-auto min-h-screen w-full max-w-7xl bg-white px-4 py-10 text-gray-900 transition-colors dark:bg-gray-950 dark:text-gray-100 sm:px-6 sm:py-14 lg:px-8">
+            <section className="mb-10 rounded-2xl bg-blue-50 px-5 py-10 text-center dark:bg-gray-900 sm:px-10 sm:py-14">
                 <h1 className="text-3xl font-bold leading-tight text-brand sm:text-4xl lg:text-5xl">
                     Product Inventory Dashboard
                 </h1>
 
-                <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-600 sm:text-lg">
+                <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-600 dark:text-gray-300 sm:text-lg">
                     Manage your products in one place. Track inventory,
                     monitor active products, and keep everything organized.
                 </p>
@@ -67,51 +66,51 @@ export default function HomePage() {
                     {Array.from({ length: 6 }).map((_, index) => (
                         <div
                             key={index}
-                            className="animate-pulse rounded-xl border border-gray-200 bg-white p-6 shadow-sm"
+                            className="animate-pulse rounded-xl border border-gray-200 bg-gray-100 p-6 shadow-sm dark:border-gray-700 dark:bg-gray-900"
                         >
-                            <div className="mx-auto mb-4 h-10 w-20 rounded bg-gray-300" />
-                            <div className="mx-auto h-4 w-32 rounded bg-gray-200" />
+                            <div className="mx-auto mb-4 h-10 w-20 rounded bg-gray-300 dark:bg-gray-700" />
+                            <div className="mx-auto h-4 w-32 rounded bg-gray-200 dark:bg-gray-700" />
                         </div>
                     ))}
                 </div>
             )}
 
             {error && (
-                <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-center text-red-700">
+                <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-center text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
                     {error}
                 </div>
             )}
 
             {!loading && !error && (
                 <section>
-                    <h2 className="mb-6 text-center text-2xl font-bold text-gray-900 sm:text-left">
+                    <h2 className="mb-6 text-center text-2xl font-bold text-gray-900 dark:text-gray-100 sm:text-left">
                         Inventory Overview
                     </h2>
 
                     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
                             <h3 className="text-4xl font-bold text-brand">
                                 {totalProducts}
                             </h3>
-                            <p className="mt-2 text-base font-medium text-gray-600">
+                            <p className="mt-2 text-base font-medium text-gray-600 dark:text-gray-300">
                                 Total Products
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
-                            <h3 className="text-4xl font-bold text-green-600">
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-gray-900">
+                            <h3 className="text-4xl font-bold text-green-600 dark:text-green-400">
                                 {activeProducts}
                             </h3>
-                            <p className="mt-2 text-base font-medium text-gray-600">
+                            <p className="mt-2 text-base font-medium text-gray-600 dark:text-gray-300">
                                 Active Products
                             </p>
                         </div>
 
-                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:col-span-2 lg:col-span-1">
-                            <h3 className="text-4xl font-bold text-purple-600">
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-gray-700 dark:bg-gray-900 sm:col-span-2 lg:col-span-1">
+                            <h3 className="text-4xl font-bold text-purple-600 dark:text-purple-400">
                                 {totalStock}
                             </h3>
-                            <p className="mt-2 text-base font-medium text-gray-600">
+                            <p className="mt-2 text-base font-medium text-gray-600 dark:text-gray-300">
                                 Total Stock
                             </p>
                         </div>

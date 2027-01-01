@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -40,16 +39,16 @@ export default function PriceStockForm({
     }
 
     const inputClass =
-        "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20";
+        "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100";
 
     return (
         <form onSubmit={handleSubmit} className="space-y-5">
-            <h3 className="text-lg font-bold text-gray-900">
+            <h3 className="text-lg font-bold text-gray-900 dark:text-gray-100">
                 Update Price and Stock
             </h3>
 
             <div>
-                <label htmlFor="newPrice" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="newPrice" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     Price
                 </label>
                 <input
@@ -65,7 +64,7 @@ export default function PriceStockForm({
             </div>
 
             <div>
-                <label htmlFor="newStock" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="newStock" className="block text-sm font-medium text-gray-700 dark:text-gray-300">
                     Stock
                 </label>
                 <input
@@ -80,7 +79,7 @@ export default function PriceStockForm({
             </div>
 
             {error && (
-                <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
                     {error}
                 </div>
             )}

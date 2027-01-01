@@ -64,8 +64,8 @@ export default function ProductDetailsPage() {
 
     if (loading) {
         return (
-            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-                <p className="py-8 text-center text-gray-500">
+            <main className="mx-auto min-h-screen w-full max-w-7xl bg-white px-4 py-10 text-gray-900 dark:bg-gray-950 dark:text-gray-100 sm:px-6 lg:px-8">
+                <p className="py-8 text-center text-gray-500 dark:text-gray-400">
                     Loading...
                 </p>
             </main>
@@ -74,8 +74,8 @@ export default function ProductDetailsPage() {
 
     if (error) {
         return (
-            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-                <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-700">
+            <main className="mx-auto min-h-screen w-full max-w-7xl bg-white px-4 py-10 text-gray-900 dark:bg-gray-950 dark:text-gray-100 sm:px-6 lg:px-8">
+                <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
                     {error}
                 </div>
 
@@ -91,8 +91,8 @@ export default function ProductDetailsPage() {
 
     if (!product) {
         return (
-            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-                <p className="text-center text-gray-600">
+            <main className="mx-auto min-h-screen w-full max-w-7xl bg-white px-4 py-10 text-gray-900 dark:bg-gray-950 dark:text-gray-100 sm:px-6 lg:px-8">
+                <p className="text-center text-gray-600 dark:text-gray-400">
                     Product not found
                 </p>
             </main>
@@ -100,15 +100,15 @@ export default function ProductDetailsPage() {
     }
 
     return (
-        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+        <main className="mx-auto min-h-screen w-full max-w-7xl bg-white px-4 py-8 text-gray-900 dark:bg-gray-950 dark:text-gray-100 sm:px-6 sm:py-12 lg:px-8">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
-                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-8">
                     <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                         <div>
-                            <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+                            <h1 className="text-2xl font-bold text-gray-900 dark:text-gray-100 sm:text-3xl">
                                 {product.name}
                             </h1>
-                            <p className="mt-2 text-sm text-gray-500">
+                            <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
                                 Product ID: {product.id}
                             </p>
                         </div>
@@ -116,8 +116,8 @@ export default function ProductDetailsPage() {
                         <span
                             className={`w-fit rounded-full px-3 py-1 text-sm font-semibold ${
                                 product.isActive
-                                    ? "bg-green-100 text-green-700"
-                                    : "bg-gray-100 text-gray-600"
+                                    ? "bg-green-100 text-green-700 dark:bg-green-900 dark:text-green-300"
+                                    : "bg-gray-100 text-gray-600 dark:bg-gray-700 dark:text-gray-300"
                             }`}
                         >
                             {product.isActive ? "Active" : "Inactive"}
@@ -126,17 +126,17 @@ export default function ProductDetailsPage() {
 
                     <div className="space-y-4 text-sm sm:text-base">
                         <div>
-                            <p className="font-semibold text-gray-900">
+                            <p className="font-semibold text-gray-900 dark:text-gray-100">
                                 Description
                             </p>
-                            <p className="mt-1 break-words text-gray-600">
+                            <p className="mt-1 break-words text-gray-600 dark:text-gray-400">
                                 {product.description || "No description"}
                             </p>
                         </div>
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                             <div>
-                                <p className="font-semibold text-gray-900">
+                                <p className="font-semibold text-gray-900 dark:text-gray-100">
                                     Price
                                 </p>
                                 <p className="mt-1 text-brand">
@@ -145,37 +145,37 @@ export default function ProductDetailsPage() {
                             </div>
 
                             <div>
-                                <p className="font-semibold text-gray-900">
+                                <p className="font-semibold text-gray-900 dark:text-gray-100">
                                     Stock
                                 </p>
-                                <p className="mt-1 text-gray-600">
+                                <p className="mt-1 text-gray-600 dark:text-gray-400">
                                     {product.stock}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="font-semibold text-gray-900">
+                                <p className="font-semibold text-gray-900 dark:text-gray-100">
                                     Category
                                 </p>
-                                <p className="mt-1 text-gray-600">
+                                <p className="mt-1 text-gray-600 dark:text-gray-400">
                                     {product.category}
                                 </p>
                             </div>
 
                             <div>
-                                <p className="font-semibold text-gray-900">
+                                <p className="font-semibold text-gray-900 dark:text-gray-100">
                                     Created
                                 </p>
-                                <p className="mt-1 break-words text-gray-600">
+                                <p className="mt-1 break-words text-gray-600 dark:text-gray-400">
                                     {product.createdAt}
                                 </p>
                             </div>
 
                             <div className="sm:col-span-2">
-                                <p className="font-semibold text-gray-900">
+                                <p className="font-semibold text-gray-900 dark:text-gray-100">
                                     Last Updated
                                 </p>
-                                <p className="mt-1 break-words text-gray-600">
+                                <p className="mt-1 break-words text-gray-600 dark:text-gray-400">
                                     {product.updatedAt}
                                 </p>
                             </div>
@@ -193,15 +193,15 @@ export default function ProductDetailsPage() {
 
                         <Link
                             href={`/products/${product.id}/edit`}
-                            className="w-full rounded-lg border border-brand px-5 py-3 text-center font-semibold text-brand transition hover:bg-blue-50 sm:w-auto"
+                            className="w-full rounded-lg border border-brand px-5 py-3 text-center font-semibold text-brand transition hover:bg-blue-50 dark:hover:bg-gray-800 sm:w-auto"
                         >
                             Edit Product
                         </Link>
                     </div>
                 </section>
 
-                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
-                    <h2 className="mb-6 text-xl font-bold text-gray-900 sm:text-2xl">
+                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm dark:border-gray-700 dark:bg-gray-900 sm:p-8">
+                    <h2 className="mb-6 text-xl font-bold text-gray-900 dark:text-gray-100 sm:text-2xl">
                         Update Price and Stock
                     </h2>
 

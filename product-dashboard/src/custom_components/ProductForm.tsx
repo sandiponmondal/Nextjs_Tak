@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState } from "react";
@@ -77,12 +76,15 @@ export default function ProductForm({
     }
 
     const inputClass =
-        "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 invalid:border-red-500";
+        "mt-1 w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-gray-900 outline-none transition focus:border-brand focus:ring-2 focus:ring-brand/20 invalid:border-red-500 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-100 dark:placeholder:text-gray-500";
+
+    const labelClass =
+        "block text-sm font-medium text-gray-700 dark:text-gray-300";
 
     return (
         <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-                <label htmlFor="name" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="name" className={labelClass}>
                     Product Name
                 </label>
                 <input
@@ -96,7 +98,7 @@ export default function ProductForm({
             </div>
 
             <div>
-                <label htmlFor="description" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="description" className={labelClass}>
                     Description
                 </label>
                 <textarea
@@ -109,7 +111,7 @@ export default function ProductForm({
             </div>
 
             <div>
-                <label htmlFor="price" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="price" className={labelClass}>
                     Price
                 </label>
                 <input
@@ -125,7 +127,7 @@ export default function ProductForm({
             </div>
 
             <div>
-                <label htmlFor="stock" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="stock" className={labelClass}>
                     Stock
                 </label>
                 <input
@@ -139,7 +141,7 @@ export default function ProductForm({
             </div>
 
             <div>
-                <label htmlFor="category" className="block text-sm font-medium text-gray-700">
+                <label htmlFor="category" className={labelClass}>
                     Category
                 </label>
                 <input
@@ -152,7 +154,7 @@ export default function ProductForm({
                 />
             </div>
 
-            <label className="flex items-center gap-2 text-sm font-medium text-gray-700">
+            <label className="flex items-center gap-2 text-sm font-medium text-gray-700 dark:text-gray-300">
                 <input
                     type="checkbox"
                     checked={isActive}
@@ -163,7 +165,7 @@ export default function ProductForm({
             </label>
 
             {error && (
-                <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700">
+                <div className="rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-800 dark:bg-red-950 dark:text-red-300">
                     {error}
                 </div>
             )}
