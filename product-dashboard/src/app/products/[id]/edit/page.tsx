@@ -11,62 +11,91 @@ import { Product, ProductFormData } from "@/types/product";
 const API = "http://localhost:4000";
 
 export default function EditProductPage() {
-  const params = useParams();
-  const router = useRouter();
-  const id = params.id as string;
+    const params = useParams();
+    const router = useRouter();
+    const id = params.id as string;
 
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+    const [product, setProduct] = useState<Product | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  useEffect(() => {
-    async function loadProduct() {
-      try {
-        setLoading(true);
+    useEffect(() => {
+        async function loadProduct() {
+            try {
+                setLoading(true);
+                setError("");
 
-        const response = await axios.get(
-          `${API}/products/${id}`
-        );
+                const response = await axios.get(`${API}/products/${id}`);
+                setProduct(response.data.data);
+            } catch (err: any) {
+                setError(
+                    err.response?.data?.message || "Product not found"
+                );
+            } finally {
+                setLoading(false);
+            }
+        }
 
-        setProduct(response.data.data);
-      } catch (err: any) {
-        setError(
-          err.response?.data?.message || "Product not found"
-        );
-      } finally {
-        setLoading(false);
-      }
+        loadProduct();
+    }, [id]);
+
+    async function updateProduct(data: ProductFormData) {
+        try {
+            await axios.put(`${API}/products/${id}`, data);
+            router.push(`/products/${id}`);
+        } catch (err) {
+            throw err;
+        }
     }
 
-    loadProduct();
-  }, [id]);
-
-  async function updateProduct(data: ProductFormData) {
-    try {
-      await axios.put(`${API}/products/${id}`, data);
-
-      router.push(`/products/${id}`);
-    } catch (err) {
-      throw err;
+    if (loading) {
+        return (
+            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                <p className="py-8 text-center text-gray-500">
+                    Loading...
+                </p>
+            </main>
+        );
     }
-  }
 
-  if (loading) return <p>Loading...</p>;
+    if (error) {
+        return (
+            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-700">
+                    {error}
+                </div>
+            </main>
+        );
+    }
 
-  if (error) return <p className="error">{error}</p>;
+    if (!product) {
+        return (
+            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                <p className="text-center text-gray-600">
+                    Product not found
+                </p>
+            </main>
+        );
+    }
 
-  if (!product) return <p>Product not found</p>;
+    return (
+        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+            <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
+                <div className="mb-6">
+                    <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+                        Edit Product
+                    </h1>
 
-  return (
-    <div className="page-container">
+                    <p className="mt-2 text-sm text-gray-600 sm:text-base">
+                        Update the information for {product.name}.
+                    </p>
+                </div>
 
-      <h1>Edit Product</h1>
-
-      <ProductForm
-        initialValues={product}
-        onSubmit={updateProduct}
-      />
-
-    </div>
-  );
+                <ProductForm
+                    initialValues={product}
+                    onSubmit={updateProduct}
+                />
+            </div>
+        </main>
+    );
 }

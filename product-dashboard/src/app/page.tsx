@@ -10,75 +10,121 @@ import { Product } from "@/types/product";
 const API = "http://localhost:4000";
 
 export default function HomePage() {
-  const [products, setProducts] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+    const [products, setProducts] = useState<Product[]>([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  useEffect(() => {
-    async function loadProducts() {
-      try {
-        const response = await axios.get(`${API}/products`);
+    useEffect(() => {
+        async function loadProducts() {
+            try {
+                const response = await axios.get(`${API}/products`);
 
-        setProducts(response.data.data);
-      } catch (err: any) {
-        setError(
-          err.response?.data?.message || "Failed to load dashboard"
-        );
-      } finally {
-        setLoading(false);
-      }
-    }
+                setProducts(response.data.data);
+            } catch (err: any) {
+                setError(
+                    err.response?.data?.message || "Failed to load dashboard"
+                );
+            } finally {
+                setLoading(false);
+            }
+        }
 
-    loadProducts();
-  }, []);
+        loadProducts();
+    }, []);
 
-  const totalProducts = products.length;
+    const totalProducts = products.length;
 
-  const activeProducts = products.filter(
-    (product) => product.isActive
-  ).length;
+    const activeProducts = products.filter(
+        (product) => product.isActive
+    ).length;
 
-  const totalStock = products.reduce(
-    (total, product) => total + Number(product.stock),
-    0
-  );
+    const totalStock = products.reduce(
+        (total, product) => total + Number(product.stock),
+        0
+    );
 
-  if (loading) return <p>Loading...</p>;
+    return (
+        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
 
-  return (
-    <div className="page-container">
+      
+            <section className="mb-10 rounded-2xl bg-blue-50 px-5 py-10 text-center sm:px-10 sm:py-14">
+                <h1 className="text-3xl font-bold leading-tight text-brand sm:text-4xl lg:text-5xl">
+                    Product Inventory Dashboard
+                </h1>
 
-      <h1 className="text-4xl font-bold text-blue-600">Product Inventory Dashboard</h1>
+                <p className="mx-auto mt-4 max-w-2xl text-sm text-gray-600 sm:text-lg">
+                    Manage your products in one place. Track inventory,
+                    monitor active products, and keep everything organized.
+                </p>
 
-      <p>Manage your products in one place.</p>
+                <Link
+                    href="/products"
+                    className="mt-7 inline-flex w-full items-center justify-center rounded-lg bg-brand px-6 py-3 font-semibold text-white transition hover:bg-brand-dark sm:w-auto"
+                >
+                    Manage Products
+                </Link>
+            </section>
 
-      {error && <p className="error">{error}</p>}
+         
+            {loading && (
+                <p className="py-8 text-center text-gray-500">
+                    Loading dashboard...
+                </p>
+            )}
 
-      {!error && (
-        <div className="stats-grid">
+     
+            {error && (
+                <div className="mb-6 rounded-lg border border-red-300 bg-red-50 px-4 py-3 text-center text-red-700">
+                    {error}
+                </div>
+            )}
 
-          <div className="stat-card">
-            <h2>{totalProducts}</h2>
-            <p>Total Products</p>
-          </div>
 
-          <div className="stat-card">
-            <h2>{activeProducts}</h2>
-            <p>Active Products</p>
-          </div>
+            {!loading && !error && (
+                <section>
+                    <h2 className="mb-6 text-center text-2xl font-bold text-gray-900 sm:text-left">
+                        Inventory Overview
+                    </h2>
 
-          <div className="stat-card">
-            <h2>{totalStock}</h2>
-            <p>Total Stock</p>
-          </div>
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
 
-        </div>
-      )}
+                   
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                            <h3 className="text-4xl font-bold text-brand">
+                                {totalProducts}
+                            </h3>
 
-      <Link href="/products">
-        Manage Products
-      </Link>
+                            <p className="mt-2 text-base font-medium text-gray-600">
+                                Total Products
+                            </p>
+                        </div>
 
-    </div>
-  );
+                     
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md">
+                            <h3 className="text-4xl font-bold text-green-600">
+                                {activeProducts}
+                            </h3>
+
+                            <p className="mt-2 text-base font-medium text-gray-600">
+                                Active Products
+                            </p>
+                        </div>
+
+                 
+                        <div className="rounded-xl border border-gray-200 bg-white p-6 text-center shadow-sm transition hover:-translate-y-1 hover:shadow-md sm:col-span-2 lg:col-span-1">
+                            <h3 className="text-4xl font-bold text-purple-600">
+                                {totalStock}
+                            </h3>
+
+                            <p className="mt-2 text-base font-medium text-gray-600">
+                                Total Stock
+                            </p>
+                        </div>
+
+                    </div>
+                </section>
+            )}
+
+        </main>
+    );
 }

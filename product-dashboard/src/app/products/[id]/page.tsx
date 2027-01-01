@@ -12,104 +12,213 @@ import { Product } from "@/types/product";
 const API = "http://localhost:4000";
 
 export default function ProductDetailsPage() {
-  const params = useParams();
-  const id = params.id as string;
+    const params = useParams();
+    const id = params.id as string;
 
-  const [product, setProduct] = useState<Product | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
+    const [product, setProduct] = useState<Product | null>(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-  async function loadProduct() {
-    try {
-      setLoading(true);
-      setError("");
+    async function loadProduct() {
+        try {
+            setLoading(true);
+            setError("");
 
-      const response = await axios.get(
-        `${API}/products/${id}`
-      );
-
-      setProduct(response.data.data);
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message || "Product not found"
-      );
-    } finally {
-      setLoading(false);
+            const response = await axios.get(`${API}/products/${id}`);
+            setProduct(response.data.data);
+        } catch (err: any) {
+            setError(err.response?.data?.message || "Product not found");
+        } finally {
+            setLoading(false);
+        }
     }
-  }
 
-  async function updatePriceStock(
-    price: number,
-    stock: number
-  ) {
-    try {
-      const response = await axios.patch(
-        `${API}/products/${id}`,
-        { price, stock }
-      );
+    async function updatePriceStock(price: number, stock: number) {
+        try {
+            const response = await axios.patch(
+                `${API}/products/${id}`,
+                { price, stock }
+            );
 
-      setProduct(response.data.data);
-    } catch (err) {
-      throw err;
+            setProduct(response.data.data);
+        } catch (err) {
+            throw err;
+        }
     }
-  }
 
-  async function toggleActive() {
-    try {
-      const response = await axios.patch(
-        `${API}/products/${id}/toggle`
-      );
+    async function toggleActive() {
+        try {
+            const response = await axios.patch(
+                `${API}/products/${id}/toggle`
+            );
 
-      setProduct(response.data.data);
-    } catch (err: any) {
-      setError(
-        err.response?.data?.message || "Toggle failed"
-      );
+            setProduct(response.data.data);
+        } catch (err: any) {
+            setError(err.response?.data?.message || "Toggle failed");
+        }
     }
-  }
 
-  useEffect(() => {
-    loadProduct();
-  }, [id]);
+    useEffect(() => {
+        loadProduct();
+    }, [id]);
 
-  if (loading) return <p>Loading...</p>;
+    if (loading) {
+        return (
+            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                <p className="py-8 text-center text-gray-500">
+                    Loading...
+                </p>
+            </main>
+        );
+    }
 
-  if (error) return <p className="error">{error}</p>;
+    if (error) {
+        return (
+            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                <div className="rounded-lg border border-red-300 bg-red-50 p-4 text-red-700">
+                    {error}
+                </div>
 
-  if (!product) return <p>Product not found</p>;
+                <Link
+                    href="/products"
+                    className="mt-5 inline-block font-semibold text-brand hover:text-brand-dark hover:underline"
+                >
+                    Back to products
+                </Link>
+            </main>
+        );
+    }
 
-  return (
-    <div className="page-container">
+    if (!product) {
+        return (
+            <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+                <p className="text-center text-gray-600">
+                    Product not found
+                </p>
+            </main>
+        );
+    }
 
-      <h1>{product.name}</h1>
+    return (
+        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2 lg:gap-8">
+                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+                    <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                            <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+                                {product.name}
+                            </h1>
+                            <p className="mt-2 text-sm text-gray-500">
+                                Product ID: {product.id}
+                            </p>
+                        </div>
 
-      <p>ID: {product.id}</p>
-      <p>Description: {product.description || "No description"}</p>
-      <p>Price: ${Number(product.price).toFixed(2)}</p>
-      <p>Stock: {product.stock}</p>
-      <p>Category: {product.category}</p>
-      <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
-      <p>Created: {product.createdAt}</p>
-      <p>Updated: {product.updatedAt}</p>
+                        <span
+                            className={`w-fit rounded-full px-3 py-1 text-sm font-semibold ${
+                                product.isActive
+                                    ? "bg-green-100 text-green-700"
+                                    : "bg-gray-100 text-gray-600"
+                            }`}
+                        >
+                            {product.isActive ? "Active" : "Inactive"}
+                        </span>
+                    </div>
 
-      <button onClick={toggleActive}>
-        Toggle Active
-      </button>
+                    <div className="space-y-4 text-sm sm:text-base">
+                        <div>
+                            <p className="font-semibold text-gray-900">
+                                Description
+                            </p>
+                            <p className="mt-1 break-words text-gray-600">
+                                {product.description || "No description"}
+                            </p>
+                        </div>
 
-      <Link href={`/products/${product.id}/edit`}>
-        Edit Product
-      </Link>
+                        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <p className="font-semibold text-gray-900">
+                                    Price
+                                </p>
+                                <p className="mt-1 text-brand">
+                                    ${Number(product.price).toFixed(2)}
+                                </p>
+                            </div>
 
-      <PriceStockForm
-        price={product.price}
-        stock={product.stock}
-        onUpdate={updatePriceStock}
-      />
+                            <div>
+                                <p className="font-semibold text-gray-900">
+                                    Stock
+                                </p>
+                                <p className="mt-1 text-gray-600">
+                                    {product.stock}
+                                </p>
+                            </div>
 
-      <Link href="/products">
-        Back to products
-      </Link>
+                            <div>
+                                <p className="font-semibold text-gray-900">
+                                    Category
+                                </p>
+                                <p className="mt-1 text-gray-600">
+                                    {product.category}
+                                </p>
+                            </div>
 
-    </div>
-  );
+                            <div>
+                                <p className="font-semibold text-gray-900">
+                                    Created
+                                </p>
+                                <p className="mt-1 break-words text-gray-600">
+                                    {product.createdAt}
+                                </p>
+                            </div>
+
+                            <div className="sm:col-span-2">
+                                <p className="font-semibold text-gray-900">
+                                    Last Updated
+                                </p>
+                                <p className="mt-1 break-words text-gray-600">
+                                    {product.updatedAt}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                        <button
+                            type="button"
+                            onClick={toggleActive}
+                            className="w-full rounded-lg bg-brand px-5 py-3 font-semibold text-white transition hover:bg-brand-dark sm:w-auto"
+                        >
+                            Toggle Active
+                        </button>
+
+                        <Link
+                            href={`/products/${product.id}/edit`}
+                            className="w-full rounded-lg border border-brand px-5 py-3 text-center font-semibold text-brand transition hover:bg-blue-50 sm:w-auto"
+                        >
+                            Edit Product
+                        </Link>
+                    </div>
+                </section>
+
+                <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8">
+                    <h2 className="mb-6 text-xl font-bold text-gray-900 sm:text-2xl">
+                        Update Price and Stock
+                    </h2>
+
+                    <PriceStockForm
+                        price={product.price}
+                        stock={product.stock}
+                        onUpdate={updatePriceStock}
+                    />
+                </section>
+            </div>
+
+            <Link
+                href="/products"
+                className="mt-6 inline-block font-semibold text-brand transition hover:text-brand-dark hover:underline"
+            >
+                ← Back to products
+            </Link>
+        </main>
+    );
 }

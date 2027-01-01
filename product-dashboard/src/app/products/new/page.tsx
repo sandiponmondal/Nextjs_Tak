@@ -10,25 +10,31 @@ import { ProductFormData } from "@/types/product";
 const API = "http://localhost:4000";
 
 export default function NewProductPage() {
-  const router = useRouter();
+    const router = useRouter();
 
-  async function createProduct(data: ProductFormData) {
-    try {
-      await axios.post(`${API}/products`, data);
-
-      router.push("/products");
-    } catch (err) {
-      throw err;
+    async function createProduct(data: ProductFormData) {
+        try {
+            await axios.post(`${API}/products`, data);
+            router.push("/products");
+        } catch (err) {
+            throw err;
+        }
     }
-  }
 
-  return (
-    <div className="page-container">
+    return (
+        <main className="mx-auto min-h-screen w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+            <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-8 lg:p-10">
+                <div className="mb-6">
+                    <h1 className="text-2xl font-bold text-gray-900 sm:text-3xl">
+                        Add New Product
+                    </h1>
+                    <p className="mt-2 text-sm text-gray-600 sm:text-base">
+                        Enter the product information below.
+                    </p>
+                </div>
 
-      <h1>Add New Product</h1>
-
-      <ProductForm onSubmit={createProduct} />
-
-    </div>
-  );
+                <ProductForm onSubmit={createProduct} />
+            </div>
+        </main>
+    );
 }

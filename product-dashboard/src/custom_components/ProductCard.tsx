@@ -16,9 +16,7 @@ export default function ProductCard({
 }: ProductCardProps) {
 
     return (
-        <div className={`rounded-xl border p-5 shadow-sm ${
-  product.isActive ? "opacity-100" : "opacity-60"
-}`}>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
 
       <h2>{product.name}</h2>
 
