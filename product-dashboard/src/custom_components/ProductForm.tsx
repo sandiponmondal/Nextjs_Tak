@@ -49,13 +49,20 @@ export default function ProductForm({
       isActive,
     };
 
-    if (description.trim() !== "") {
-      data.description = description;
-    }
+if (initialValues) {
 
-    if (stock.trim() !== "") {
-      data.stock = Number(stock);
-    }
+  data.description = description;
+  data.stock = Number(stock);
+} else {
+
+  if (description.trim() !== "") {
+    data.description = description;
+  }
+
+  if (stock.trim() !== "") {
+    data.stock = Number(stock);
+  }
+}
 
     try {
       setLoading(true);
