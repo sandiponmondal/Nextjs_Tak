@@ -1,79 +1,115 @@
 
-import { products } from "@/data/products";
-import { notFound } from "next/navigation";
+"use client";
+
+import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
+import axios from "axios";
 import Link from "next/link";
 
-type Props = {
-    params: Promise<{
-        id: string;
-    }>;
-};
+import PriceStockForm from "@/custom_components/PriceStockForm";
+import { Product } from "@/types/product";
 
-export default async function ProductDetails({ params }: Props) {
+const API = "http://localhost:4000";
 
-    const { id } = await params;
+export default function ProductDetailsPage() {
+  const params = useParams();
+  const id = params.id as string;
 
-    const product = products.find(
-        (item) => item.id === Number(id)
-    );
+  const [product, setProduct] = useState<Product | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
-    if (!product) {
-        notFound();
+  async function loadProduct() {
+    try {
+      setLoading(true);
+      setError("");
+
+      const response = await axios.get(
+        `${API}/products/${id}`
+      );
+
+      setProduct(response.data.data);
+    } catch (err: any) {
+      setError(
+        err.response?.data?.message || "Product not found"
+      );
+    } finally {
+      setLoading(false);
     }
+  }
 
-    return (
-        <main className="container">
+  async function updatePriceStock(
+    price: number,
+    stock: number
+  ) {
+    try {
+      const response = await axios.patch(
+        `${API}/products/${id}`,
+        { price, stock }
+      );
 
-            <h1>Product Details</h1>
+      setProduct(response.data.data);
+    } catch (err) {
+      throw err;
+    }
+  }
 
-            <div className="details-card">
+  async function toggleActive() {
+    try {
+      const response = await axios.patch(
+        `${API}/products/${id}/toggle`
+      );
 
-                <h2>{product.name}</h2>
+      setProduct(response.data.data);
+    } catch (err: any) {
+      setError(
+        err.response?.data?.message || "Toggle failed"
+      );
+    }
+  }
 
-                <p>
-                    <strong>ID:</strong> {product.id}
-                </p>
+  useEffect(() => {
+    loadProduct();
+  }, [id]);
 
-                <p>
-                    <strong>Name:</strong> {product.name}
-                </p>
+  if (loading) return <p>Loading...</p>;
 
-                <p>
-                    <strong>Description:</strong>{" "}
-                    {product.description ?? "No description"}
-                </p>
+  if (error) return <p className="error">{error}</p>;
 
-                <p>
-                    <strong>Price:</strong> ৳{product.price}
-                </p>
+  if (!product) return <p>Product not found</p>;
 
-                <p>
-                    <strong>Stock:</strong> {product.stock}
-                </p>
+  return (
+    <div className="page-container">
 
-                <p>
-                    <strong>Category:</strong> {product.category}
-                </p>
+      <h1>{product.name}</h1>
 
-                <p>
-                    <strong>Status:</strong>{" "}
-                    {product.isActive ? "Active" : "Inactive"}
-                </p>
+      <p>ID: {product.id}</p>
+      <p>Description: {product.description || "No description"}</p>
+      <p>Price: ${Number(product.price).toFixed(2)}</p>
+      <p>Stock: {product.stock}</p>
+      <p>Category: {product.category}</p>
+      <p>Status: {product.isActive ? "Active" : "Inactive"}</p>
+      <p>Created: {product.createdAt}</p>
+      <p>Updated: {product.updatedAt}</p>
 
-                <p>
-                    <strong>Created At:</strong> {product.createdAt}
-                </p>
+      <button onClick={toggleActive}>
+        Toggle Active
+      </button>
 
-                <p>
-                    <strong>Updated At:</strong> {product.updatedAt}
-                </p>
+      <Link href={`/products/${product.id}/edit`}>
+        Edit Product
+      </Link>
 
-            </div>
+      <PriceStockForm
+        price={product.price}
+        stock={product.stock}
+        onUpdate={updatePriceStock}
+      />
 
-            <Link href="/products" className="back-link">
-                Back to products
-            </Link>
+      <Link href="/products">
+        Back to products
+      </Link>
 
-        </main>
-    );
+    </div>
+  );
 }
