@@ -15,7 +15,7 @@ export default function Navbar() {
     ];
 
     return (
-        <nav className="navbar">
+        <nav className="bg-brand text-white">
 
             <h2 className="productNav">Product Inventory</h2>
 

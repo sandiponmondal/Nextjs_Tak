@@ -48,13 +48,13 @@ export default function ProductCard({
           View Details
         </Link>
 
-        <button
+        <button className="bg-brand hover:bg-brand-dark text-white"
           onClick={() => onToggle(product.id)}
         >
           Toggle Active
         </button>
 
-        <button
+        <button 
           onClick={() => onDelete(product.id)}
         >
           Delete
