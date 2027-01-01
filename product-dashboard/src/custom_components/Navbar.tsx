@@ -1,29 +1,41 @@
+
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+
 export default function Navbar() {
+  const pathname = usePathname();
 
     const links = [
-        { name: "Home", path: "/" },
-        { name: "Products", path: "/products" },
-        { name: "About", path: "/about" },
-        { name: "Help", path: "/help" }
+        { name: "Home", href: "/" },
+        { name: "Products", href: "/products" },
+        { name: "About", href: "/about" },
+
     ];
 
     return (
         <nav className="navbar">
 
-            <h2 className="productNav">Product Dashboard</h2>
+            <h2 className="productNav">Product Inventory</h2>
 
             <div className="nav-links">
 
-                {links.map((link) => (
+                {links.map((link) => {
+                    const active =
+            link.href === "/"
+              ? pathname === "/"
+              : pathname.startsWith(link.href);
+
+          return (
                     <Link
-                        key={link.path}
-                        href={link.path}
+                        key={link.href}
+                        href={link.href}
                         className="nav-link"
                     >
                         {link.name}
                     </Link>
-                ))}
+          ); })}
 
             </div>
 

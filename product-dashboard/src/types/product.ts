@@ -10,3 +10,13 @@ export type Product = {
     createdAt: string;
     updatedAt: string;
 };
+
+
+export type ProductFormData = {
+  name: string;
+  description?: string;
+  price: number;
+  stock?: number;
+  category: string;
+  isActive?: boolean;
+};
