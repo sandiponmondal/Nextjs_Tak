@@ -48,7 +48,7 @@ export default function HomePage() {
   return (
     <div className="page-container">
 
-      <h1>Product Inventory Dashboard</h1>
+      <h1 className="text-4xl font-bold text-blue-600">Product Inventory Dashboard</h1>
 
       <p>Manage your products in one place.</p>
 

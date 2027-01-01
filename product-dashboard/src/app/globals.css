@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 :root {
@@ -25,53 +26,49 @@ body {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Existing CSS - keep for now */
+
 .nav-link {
-
-    text-decoration: none;
-    color: var(--text-color);
-    padding: 8px 12px;
-
-
+  text-decoration: none;
+  color: var(--text-color);
+  padding: 8px 12px;
 }
 
 .nav-link:hover {
-    color:blue;
-    background-color: var(--primary-color);
-    border-radius: 5px;
-    text-decoration: underline;
-
-
+  color: blue;
+  background-color: var(--primary-color);
+  border-radius: 5px;
+  text-decoration: underline;
 }
 
-.navbar{
- background-color: rgb(96, 154, 154);
-display: flex;
-justify-content: flex-end;
+.navbar {
+  background-color: rgb(96, 154, 154);
+  display: flex;
+  justify-content: flex-end;
 }
 
-.productNav{
-padding-right: 45%;
+.productNav {
+  padding-right: 45%;
 }
 
-.stats-grid{
+.stats-grid {
   display: flex;
   justify-content: center;
-
 }
 
-.stat-card{
-border: 2px solid rgb(79, 186, 79);
-text-align: center;
-margin: 5px;
-height: 100px;
-width: 200px;
-padding-top: 20px;
+.stat-card {
+  border: 2px solid rgb(79, 186, 79);
+  text-align: center;
+  margin: 5px;
+  height: 100px;
+  width: 200px;
+  padding-top: 20px;
 }
 
-.back-link{
+.back-link {
   color: blue;
-
 }
-.back-link:hover{
+
+.back-link:hover {
   text-decoration: underline;
 }
